@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Verifikasi Akses - RDXSTORE</title>
+    <style>
+        /* RESET & VARIABEL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #ff8e53;
+            --dark: #1a2634;
+            --darker: #0f172a;
+            --success: #4caf50;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #fff;
+            --shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            line-height: 1.5;
+        }
+
+        /* CONTAINER UTAMA - FLEXIBLE */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* BOX VERIFIKASI - RESPONSIF */
+        .verification-box {
+            background: var(--white);
+            padding: clamp(24px, 6vw, 40px);
+            border-radius: clamp(16px, 4vw, 24px);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 100%;
+        }
+
+        /* LOGO - RESPONSIF */
+        .logo {
+            margin-bottom: clamp(16px, 4vh, 24px);
+        }
+
+        .logo h1 {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: clamp(28px, 8vw, 36px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .logo p {
+            color: var(--text-light);
+            font-size: clamp(12px, 3.5vw, 14px);
+            font-weight: 500;
+        }
+
+        /* TITLE */
+        .verification-box h2 {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: clamp(18px, 5vw, 22px);
+            font-weight: 700;
+        }
+
+        .verification-box p {
+            color: var(--text-light);
+            margin-bottom: clamp(20px, 5vh, 30px);
+            font-size: clamp(14px, 4vw, 16px);
+        }
+
+        /* ROBOT CHECK - TOUCH FRIENDLY */
+        .robot-check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(12px, 3vw, 16px);
+            margin-bottom: clamp(20px, 5vh, 30px);
+            padding: clamp(16px, 4vw, 20px);
+            border: 2px solid #e0e0e0;
+            border-radius: clamp(10px, 3vw, 12px);
+            background: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            width: 100%;
+        }
+
+        .robot-check:active {
+            background: #f0f0f0;
+            transform: scale(0.99);
+        }
+
+        .robot-check.verified {
+            background: #e8f5e9;
+            border-color: var(--success);
+        }
+
+        /* CHECKBOX CUSTOM */
+        .checkbox {
+            width: clamp(24px, 6vw, 28px);
+            height: clamp(24px, 6vw, 28px);
+            border: 2px solid #999;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(16px, 4vw, 18px);
+            color: var(--white);
+            background: var(--white);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .checkbox.checked {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--white);
+        }
+
+        .robot-check span {
+            font-size: clamp(16px, 4.5vw, 18px);
+            color: var(--text-dark);
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        /* BUTTON - TOUCH FRIENDLY */
+        .btn-masuk {
+            padding: clamp(14px, 4vw, 16px) clamp(20px, 5vw, 30px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: clamp(10px, 3vw, 12px);
+            font-size: clamp(16px, 4.5vw, 18px);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.5;
+            pointer-events: none;
+            width: 100%;
+            letter-spacing: 0.5px;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 52px; /* Minimum height untuk touch target */
+        }
+
+        .btn-masuk.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .btn-masuk:active {
+            transform: scale(0.98);
+        }
+
+        /* ERROR MESSAGE */
+        .error-message {
+            color: #dc3545;
+            margin-top: 16px;
+            font-size: clamp(13px, 3.5vw, 14px);
+            min-height: 20px;
+            font-weight: 500;
+            padding: 0 8px;
+            word-break: break-word;
+        }
+
+        /* LOADING */
+        .loading {
+            display: none;
+            margin-top: 20px;
+            color: var(--secondary);
+            font-size: clamp(14px, 4vw, 16px);
+            font-weight: 600;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: clamp(20px, 5vh, 30px);
+            color: #999;
+            font-size: clamp(11px, 3vw, 12px);
+            padding: 0 8px;
+            word-break: break-word;
+        }
+
+        /* MEDIA QUERIES - UNTUK LAYAR SANGAT KECIL */
+        @media (max-width: 360px) {
+            body {
+                padding: 12px;
+            }
+            
+            .robot-check {
+                padding: 14px;
+            }
+            
+            .btn-masuk {
+                min-height: 48px;
+            }
+        }
+
+        /* MEDIA QUERIES - UNTUK LAYAR SANGAT BESAR */
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 500px;
+            }
+            
+            .robot-check:hover {
+                background: #f0f0f0;
+                border-color: var(--secondary);
+                transform: translateY(-2px);
+            }
+            
+            .btn-masuk:hover {
+                transform: scale(1.02);
+                box-shadow: 0 10px 20px rgba(255,107,107,0.3);
+            }
+            
+            .btn-masuk:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* LANDSCAPE MODE - UNTUK HP MIRING */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 12px;
+                align-items: flex-start;
+            }
+            
+            .verification-box {
+                padding: 20px;
+            }
+            
+            .logo {
+                margin-bottom: 12px;
+            }
+            
+            .robot-check {
+                margin-bottom: 16px;
+                padding: 12px;
+            }
+        }
+
+        /* TABLET LANDSCAPE */
+        @media (min-width: 768px) and (orientation: landscape) {
+            .container {
+                max-width: 550px;
+            }
+        }
+
+        /* DARK MODE SUPPORT (OPSIONAL) */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #0a0e14 0%, #06090f 100%);
+            }
+        }
+
+        /* AKSESIBILITAS - FOCUS STATE */
+        .btn-masuk:focus-visible,
+        .robot-check:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* PERBAIKAN UNTUK TOUCH DEVICE */
+        @media (hover: none) and (pointer: coarse) {
+            .robot-check:hover,
+            .btn-masuk:hover {
+                transform: none;
+            }
+            
+            .robot-check:active {
+                background: #f0f0f0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="verification-box">
+            <!-- LOGO -->
+            <div class="logo">
+                <h1>RDXSTORE</h1>
+                <p>Jasa Game Roblox Fish It</p>
+            </div>
+            
+            <!-- TITLE -->
+            <h2>🤖 Verifikasi Keamanan</h2>
+            <p>Konfirmasi bahwa Anda bukan robot</p>
+            
+            <!-- ROBOT CHECK - KLIK AREA BESAR -->
+            <div id="robotCheck" class="robot-check" role="button" tabindex="0" aria-label="Centang saya bukan robot">
+                <div id="checkbox" class="checkbox" aria-hidden="true">✓</div>
+                <span>Saya bukan robot</span>
+            </div>
+            
+            <!-- TOMBOL MASUK -->
+            <button id="btnMasuk" class="btn-masuk" disabled>
+                🚀 Masuk ke RDXSTORE
+            </button>
+            
+            <!-- PESAN ERROR -->
+            <div id="errorMessage" class="error-message"></div>
+            
+            <!-- LOADING ANIMASI -->
+            <div id="loading" class="loading">
+                ⏳ Memverifikasi dan mengalihkan
+            </div>
+            
+            <!-- FOOTER -->
+            <div class="footer">
+                <p>© 2026 RDXSTORE - Fish It Joki Service</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ KONFIGURASI ============
+        const TARGET_URL = "https://adhwayafitripamunh-star.github.io/storeee/store.html";
+        
+        // ============ CEK SESSION ============
+        if (sessionStorage.getItem('rdxstore_access') === 'granted') {
+            window.location.replace(TARGET_URL);
+        }
+
+        // ============ STATE ============
+        let isChecked = false;
+
+        // ============ DOM ELEMENTS ============
+        const elements = {
+            robotCheck: document.getElementById('robotCheck'),
+            checkbox: document.getElementById('checkbox'),
+            btnMasuk: document.getElementById('btnMasuk'),
+            loading: document.getElementById('loading'),
+            errorMessage: document.getElementById('errorMessage')
+        };
+
+        // ============ FUNGSI ============
+        function setVerified(status) {
+            isChecked = status;
+            
+            if (status) {
+                elements.robotCheck.classList.add('verified');
+                elements.checkbox.classList.add('checked');
+                elements.btnMasuk.classList.add('active');
+                elements.btnMasuk.disabled = false;
+                elements.errorMessage.textContent = '';
+            } else {
+                elements.robotCheck.classList.remove('verified');
+                elements.checkbox.classList.remove('checked');
+                elements.btnMasuk.classList.remove('active');
+                elements.btnMasuk.disabled = true;
+            }
+        }
+
+        function showError(message) {
+            elements.errorMessage.textContent = message;
+            setTimeout(() => {
+                elements.errorMessage.textContent = '';
+            }, 3000);
+        }
+
+        function redirectToStore() {
+            // Simpan status verifikasi
+            sessionStorage.setItem('rdxstore_access', 'granted');
+            
+            // Tampilkan loading
+            elements.loading.classList.add('active');
+            elements.btnMasuk.disabled = true;
+            
+            // Redirect ke store
+            setTimeout(() => {
+                window.location.replace(TARGET_URL);
+            }, 1500);
+        }
+
+        // ============ EVENT LISTENERS ============
+        
+        // 1. KLIK PADA ROBOT CHECK
+        elements.robotCheck.addEventListener('click', function(e) {
+            e.preventDefault();
+            setVerified(!isChecked);
+        });
+
+        // 2. KEYBOARD ACCESS (ENTER/SPACE)
+        elements.robotCheck.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setVerified(!isChecked);
+            }
+        });
+
+        // 3. TOMBOL MASUK
+        elements.btnMasuk.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (isChecked) {
+                redirectToStore();
+            } else {
+                showError('✗ Harap centang "Saya bukan robot" terlebih dahulu!');
+            }
+        });
+
+        // 4. TOUCH DEVICE FIX
+        window.addEventListener('touchstart', function(){}, {passive: true});
+
+        // 5. BACK BUTTON PROTECTION
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+
+        // 6. PREVENT FORM SUBMIT
+        document.addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+
+        console.log('Verifikasi RDXSTORE siap digunakan!');
+    </script>
+</body>
+</html>
